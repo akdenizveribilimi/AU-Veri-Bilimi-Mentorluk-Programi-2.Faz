@@ -1,0 +1,20 @@
+VERI SETI OZETI
+Satir sayisi: 891
+Sutun sayisi: 12
+Age eksik: 177
+Cabin eksik: 687
+Embarked eksik: 2
+
+CINSIYETE GORE HAYATTA KALMA
+   Sex  Passenger_Count  Survival_Rate_%
+female              314            74.20
+  male              577            18.89
+
+SINIF VE CINSIYETE GORE HAYATTA KALMA
+ Pclass    Sex  Survival_Rate_%
+      1 female            96.81
+      1   male            36.89
+      2 female            92.11
+      2   male            15.74
+      3 female            50.00
+      3   male            13.54
