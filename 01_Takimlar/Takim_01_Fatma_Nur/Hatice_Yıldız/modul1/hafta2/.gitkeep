@@ -1,0 +1,34 @@
+import numpy as np 
+import pandas as pd 
+df = pd.read_csv("train.csv")
+
+print(df.info())
+print(df.describe())
+
+print("\nEksik değerler:")
+print(df.insull().sum())
+
+print("\nsınıfa göre ortalama yaş:")
+print(df.groupby("Pclass")["Age"].mean())
+
+df["Age"] = df["Age"].fillna(
+    df.groupby(["Pclass", "Sex"])["Age"].transform("median")
+)
+
+en_cok_liman = df["Embarked"].mode()[0]
+df["Embarked"] = df["Embarked"].fillna(en_cok_liman)
+
+df = df.drop(columns=["Cabin"])
+
+print("\nTemizlik sonrası eksik var mı:")
+print(df.isnull().sum())
+
+cinsiyet_ozet = df.groupby("Sex")["Survived"].mean()
+print("\nCinsiyete göre hayatta kalma oranı:")
+print(cinsiyet_ozet)
+
+sinif_cinsiyet_ozet = df.groupby(["Pclass", "Sex"])["Survived"].agg(
+    ["count", "mean"]
+)
+print("\nSınıf ve cinsiyete göre kişi sayısı ve hayatta kalma oranı:")
+print(sinif_cinsiyet_ozet)
