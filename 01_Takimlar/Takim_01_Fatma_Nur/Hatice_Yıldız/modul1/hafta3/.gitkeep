@@ -16,7 +16,7 @@ plt.figure(figsize=(8, 4))
 plt.hist(df["Age"], bins=20, color="skyblue", edgecolor="black")
 plt.title("Yolcuların Yaş Dağılımı")
 plt.xlabel("Yaş")
-plt.ylabel("Kişi Sayısı"
+plt.ylabel("Kişi Sayısı")
 # genelde 20 35 yas arasi insanlar daha cok binmis gibi duruyor
 
 # 2. grafik: cinsiyete gore hayatta kalma oranlari bar grafigi
