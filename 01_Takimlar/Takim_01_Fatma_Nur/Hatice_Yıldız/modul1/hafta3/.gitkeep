@@ -1,0 +1,40 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# veriyi okuyup 2. haftadaki gibi eksikleri doldurdum
+df = pd.read_csv("train.csv")
+# yas eksiklerini sinif ve cinsiyete gore medyanla dolduruyorum ortalama bazen saptiriyor
+df["Age"] = df["Age"].fillna(df.groupby(["Pclass", "Sex"])["Age"].transform("median"))
+# embarked kisminda az bosluk vardi direkt en cok olani yazdim
+df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0])
+# cabin sutunu neredeyse tamamen bos oldugu icin sildim
+df = df.drop(columns=["Cabin"])
+
+# 1. grafik: yas dagilimi grafigi
+plt.figure(figsize=(8, 4))
+# bins=20 iyi gibi durdu degistirmedim
+plt.hist(df["Age"], bins=20, color="skyblue", edgecolor="black")
+plt.title("Yolcuların Yaş Dağılımı")
+plt.xlabel("Yaş")
+plt.ylabel("Kişi Sayısı")
+# genelde 20 35 yas arasi insanlar daha cok binmis gibi duruyor
+
+# 2. grafik: cinsiyete gore hayatta kalma oranlari bar grafigi
+survival_by_sex = df.groupby("Sex")["Survived"].mean()
+plt.figure(figsize=(6, 4))
+# renkleri oylesine sectim belirgin olsun diye
+survival_by_sex.plot(kind="bar", color=["salmon", "steelblue"])
+plt.title("Cinsiyete Göre Hayatta Kalma Oranı")
+plt.xlabel("Hayatta Kalma Oranı")
+plt.ylabel("Cinsiyet")
+# kadinlarin hayatta kalma orani baya yuksek cikmis
+
+# 3. grafik: yas ve bilet ucreti arasindaki iliskiye baktim burda
+plt.figure(figsize=(8, 4))
+# noktalar cok ust uste binmesin diye alpha ekledim
+plt.scatter(df["Age"], df["Fare"], alpha=0.5, color="green")
+plt.title("Yaş ve Bilet Ücreti İlişkisi")
+plt.xlabel("Yaş")
+plt.ylabel("Bilet Ücreti (Fare)")
+plt.show()
+# cok duzenli bir iliski yok gibi ama pahali bilet alanlar genelde orta yasli
